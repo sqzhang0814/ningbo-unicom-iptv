@@ -28,12 +28,10 @@ ATTR_RE = re.compile(r'([A-Za-z0-9_-]+)="([^"]*)"')
 ID_RE = re.compile(r"/010/2/(\d+)")
 CCTV_RE = re.compile(r"^CCTV(\d+)(\+)?$")
 
-# "Everything else" ordering after the explicit blocks.
-# Note: normal versions of the 14 satellite channels that also have a 4K
-# version stay in group-title "卫视频道" and therefore land here, after the
-# 4K block, as requested ("有 4K 的卫视台放到后面").
+# "Everything else" (block 6) internal ordering. Satellite channels are handled
+# separately: those without 4K come before this block, and the ordinary
+# versions of 4K-capable satellites are the final fallback block.
 REST_GROUP_ORDER = [
-    "卫视频道",
     "浙江省级",
     "浙江地方",
     "央视频道",
@@ -247,10 +245,18 @@ def main() -> int:
         extra_added.append(name)
 
     # ---------------- ordering ----------------
+    # Final order requested by the user (2026-12-29):
+    #   1. Ningbo four
+    #   2. CCTV non-4K (CCTV1..CCTV17, CCTV5+)
+    #   3. CCTV 4K (CCTV4K, CCTV16-4K)
+    #   4. Satellite channels that HAVE a 4K version (the 4K versions)
+    #   5. Satellite channels that do NOT have a 4K version
+    #   6. Everything else
+    #   7. Normal-definition versions of the satellite channels already listed
+    #      in 4K (fallback when 4K is unavailable) -- at the very end
     remaining = list(channels)
-    blocks: list[list[dict]] = []
 
-    # Block 1: the four Ningbo channels, fixed order.
+    # 1) The four Ningbo channels, fixed order.
     ningbo_block: list[dict] = []
     for wanted in cfg["ningbo_order"]:
         found = next((c for c in remaining if c["name"] == wanted), None)
@@ -258,42 +264,46 @@ def main() -> int:
             raise RuntimeError(f"required Ningbo channel missing: {wanted}")
         ningbo_block.append(found)
         remaining.remove(found)
-    blocks.append(ningbo_block)
 
-    # Block 2: CCTV non-4K (CCTV1..CCTV17, CCTV5+), numeric order.
+    # 2) CCTV non-4K (CCTV1..CCTV17, CCTV5+), numeric order.
     cctv_non4k = [c for c in remaining if cctv_sort_key(c["name"]) is not None and "4K" not in c["name"].upper()]
     cctv_non4k.sort(key=lambda c: cctv_sort_key(c["name"]))
     for c in cctv_non4k:
         remaining.remove(c)
-    blocks.append(cctv_non4k)
 
-    # Block 4 (identified early): all 4K channels.
-    uhd = [c for c in remaining if c["group"] == "4K频道" or "4K" in c["name"].upper()]
-    uhd.sort(key=lambda c: c["order"])
-    for c in uhd:
+    # Identify all 4K channels, then split CCTV 4K vs satellite 4K.
+    uhd_all = [c for c in remaining if c["group"] == "4K频道" or "4K" in c["name"].upper()]
+    uhd_all.sort(key=lambda c: c["order"])
+    for c in uhd_all:
         remaining.remove(c)
+    cctv_uhd = [c for c in uhd_all if c["name"].upper().startswith("CCTV")]
+    sat_uhd = [c for c in uhd_all if not c["name"].upper().startswith("CCTV")]
 
-    # Block 3: satellite channels WITHOUT a 4K version ("不重复的放前面").
+    # Bases of satellite channels that have a 4K version (e.g. 北京卫视).
     uhd_bases = set()
-    for c in uhd:
+    for c in sat_uhd:
         base = c["name"][:-2] if c["name"].endswith("4K") else c["name"]
         uhd_bases.add(base.strip())
+
+    # 5) Satellites WITHOUT a 4K version (ordinary versions).
     sat_no4k = [c for c in remaining if c["group"] == "卫视频道" and c["name"] not in uhd_bases]
     sat_no4k.sort(key=lambda c: c["order"])
     for c in sat_no4k:
         remaining.remove(c)
-    blocks.append(sat_no4k)
 
-    # Block 4: 4K block (CCTV4K / CCTV16-4K + 14 satellite 4K versions).
-    blocks.append(uhd)
+    # 7) Ordinary versions of the satellites that already appeared in 4K:
+    #    the fallback tail.
+    sat_normal_fallback = [c for c in remaining if c["group"] == "卫视频道"]
+    sat_normal_fallback.sort(key=lambda c: c["order"])
+    for c in sat_normal_fallback:
+        remaining.remove(c)
 
-    # Block 5: everything else. Normal versions of 4K-capable satellites are
-    # still in group "卫视频道" and therefore appear here, after the 4K block.
+    # 6) Everything else: 浙江省级/地方/央视频道(CETV)/数字/国际/广播.
     rank = {name: i for i, name in enumerate(REST_GROUP_ORDER)}
     remaining.sort(key=lambda c: (rank.get(c["group"], len(REST_GROUP_ORDER) + 1), c["order"]))
-    if remaining:
-        blocks.append(remaining)
+    other_block = remaining
 
+    blocks = [ningbo_block, cctv_non4k, cctv_uhd, sat_uhd, sat_no4k, other_block, sat_normal_fallback]
     ordered = [c for block in blocks for c in block]
     if len(ordered) != len(channels) or len({c["id"] for c in ordered}) != len(ordered):
         raise RuntimeError("ordering lost or duplicated channels")
@@ -322,11 +332,13 @@ def main() -> int:
     (OUT_DIR / "ningbo_unicom.m3u8").write_bytes(out_bytes)
 
     counts = {
-        "ningbo": len(blocks[0]),
-        "cctv_non4k": len(blocks[1]),
-        "satellite_without_4k": len(blocks[2]),
-        "uhd_4k": len(blocks[3]),
-        "rest": len(blocks[4]) if len(blocks) > 4 else 0,
+        "ningbo": len(ningbo_block),
+        "cctv_non4k": len(cctv_non4k),
+        "cctv_4k": len(cctv_uhd),
+        "satellite_with_4k_versions": len(sat_uhd),
+        "satellite_without_4k": len(sat_no4k),
+        "other": len(other_block),
+        "satellite_normal_fallback": len(sat_normal_fallback),
     }
     status = {
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
