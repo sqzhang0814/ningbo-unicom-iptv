@@ -1,18 +1,18 @@
 {
-  "generated_at_utc": "2026-12-28T17:43:31Z",
+  "generated_at_utc": "2026-12-28T17:48:21Z",
   "source_name": "sumingyd/Telecom-Shandong-IPTV-List :: other/浙江联通单播.m3u",
   "source_url": "https://raw.githubusercontent.com/sumingyd/Telecom-Shandong-IPTV-List/main/other/%E6%B5%99%E6%B1%9F%E8%81%94%E9%80%9A%E5%8D%95%E6%92%AD.m3u",
   "source_sha256": "c0b5bfa6ba25a67f1883df7692d94ddae073878c1ba968e62f2e8a8f9c2faea4",
   "source_channel_count": 108,
-  "output_channel_count": 108,
-  "output_sha256": "92bd5a56c4ffb758aa0b4d79d1d668d435fd2db5ef76aa36983dbbe87e8bee5d",
+  "output_channel_count": 104,
+  "output_sha256": "ca756983496eea339fe7f8073c0283e305b2d510fc6f488544ad91b84a75984b",
   "order_blocks": {
     "ningbo": 4,
     "cctv_non4k": 18,
     "cctv_4k": 2,
     "satellite_with_4k_versions": 14,
     "satellite_without_4k": 19,
-    "other": 37,
+    "other": 33,
     "satellite_normal_fallback": 14
   },
   "first_12_names": [
@@ -42,6 +42,22 @@
   "excluded": [
     {
       "name": "法治天地",
+      "reason": "exclude_names"
+    },
+    {
+      "name": "体育赛事1",
+      "reason": "exclude_names"
+    },
+    {
+      "name": "体育赛事2",
+      "reason": "exclude_names"
+    },
+    {
+      "name": "体育赛事3",
+      "reason": "exclude_names"
+    },
+    {
+      "name": "体育赛事4",
       "reason": "exclude_names"
     }
   ],

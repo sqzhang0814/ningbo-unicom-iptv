@@ -157,14 +157,6 @@ http://124.90.44.40:6060/010/2/01000010000000060000000000002855?virtualDomain=01
 http://124.90.44.40:6060/010/2/01000010000000060000000000002854?virtualDomain=010.live_hls.zte.com
 #EXTINF:-1 tvg-name="金鹰卡通" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/sumingyd/guangyu/main/img/金鹰卡通.png" group-title="数字频道",金鹰卡通
 http://124.90.44.40:6060/010/2/00000001000000060000000000000430?virtualDomain=010.live_hls.zte.com
-#EXTINF:-1 tvg-name="体育赛事1" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/sumingyd/guangyu/main/img/IPTV爱体育.png" group-title="数字频道",体育赛事1
-http://124.90.44.40:6060/010/2/01000010000000060000000000002802/1000.m3u8?virtualDomain=010.live_hls.zte.com
-#EXTINF:-1 tvg-name="体育赛事2" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/sumingyd/guangyu/main/img/IPTV爱体育.png" group-title="数字频道",体育赛事2
-http://124.90.44.40:6060/010/2/01000010000000060000000000002804/1000.m3u8?virtualDomain=010.live_hls.zte.com
-#EXTINF:-1 tvg-name="体育赛事3" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/sumingyd/guangyu/main/img/IPTV爱体育.png" group-title="数字频道",体育赛事3
-http://124.90.44.40:6060/010/2/01000010000000060000000000002859/1000.m3u8?virtualDomain=010.live_hls.zte.com
-#EXTINF:-1 tvg-name="体育赛事4" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/sumingyd/guangyu/main/img/IPTV爱体育.png" group-title="数字频道",体育赛事4
-http://124.90.44.40:6060/010/2/01000010000000060000000000002803/1000.m3u8?virtualDomain=010.live_hls.zte.com
 #EXTINF:-1 tvg-name="CGTN" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/sumingyd/guangyu/main/img/CGTN.png" group-title="国际频道",CGTN
 http://124.90.44.40:6060/010/2/00000001000000060000000000000479?virtualDomain=010.live_hls.zte.com
 #EXTINF:-1 tvg-name="CGTN俄语" tvg-logo="https://gh-proxy.org/https://raw.githubusercontent.com/sumingyd/guangyu/main/img/CGTN俄语.png" group-title="国际频道",CGTN俄语
