@@ -1,18 +1,18 @@
 {
-  "generated_at_utc": "2026-12-28T17:48:21Z",
+  "generated_at_utc": "2026-12-28T17:50:35Z",
   "source_name": "sumingyd/Telecom-Shandong-IPTV-List :: other/浙江联通单播.m3u",
   "source_url": "https://raw.githubusercontent.com/sumingyd/Telecom-Shandong-IPTV-List/main/other/%E6%B5%99%E6%B1%9F%E8%81%94%E9%80%9A%E5%8D%95%E6%92%AD.m3u",
   "source_sha256": "c0b5bfa6ba25a67f1883df7692d94ddae073878c1ba968e62f2e8a8f9c2faea4",
   "source_channel_count": 108,
-  "output_channel_count": 104,
-  "output_sha256": "ca756983496eea339fe7f8073c0283e305b2d510fc6f488544ad91b84a75984b",
+  "output_channel_count": 98,
+  "output_sha256": "814bdfbe21b99e2d6b11df93fd4a31c662974cb5f003f4caf0e5be1548ccddd7",
   "order_blocks": {
     "ningbo": 4,
     "cctv_non4k": 18,
     "cctv_4k": 2,
     "satellite_with_4k_versions": 14,
     "satellite_without_4k": 19,
-    "other": 33,
+    "other": 27,
     "satellite_normal_fallback": 14
   },
   "first_12_names": [
@@ -58,6 +58,30 @@
     },
     {
       "name": "体育赛事4",
+      "reason": "exclude_names"
+    },
+    {
+      "name": "浙江城市之声",
+      "reason": "exclude_names"
+    },
+    {
+      "name": "浙江经济之声",
+      "reason": "exclude_names"
+    },
+    {
+      "name": "浙江旅游之声",
+      "reason": "exclude_names"
+    },
+    {
+      "name": "浙江新闻广播",
+      "reason": "exclude_names"
+    },
+    {
+      "name": "浙江音乐调频",
+      "reason": "exclude_names"
+    },
+    {
+      "name": "浙江音乐调频",
       "reason": "exclude_names"
     }
   ],
