@@ -1,0 +1,53 @@
+{
+  "generated_at_utc": "2026-12-28T17:40:17Z",
+  "source_name": "sumingyd/Telecom-Shandong-IPTV-List :: other/浙江联通单播.m3u",
+  "source_url": "https://raw.githubusercontent.com/sumingyd/Telecom-Shandong-IPTV-List/main/other/%E6%B5%99%E6%B1%9F%E8%81%94%E9%80%9A%E5%8D%95%E6%92%AD.m3u",
+  "source_sha256": "c0b5bfa6ba25a67f1883df7692d94ddae073878c1ba968e62f2e8a8f9c2faea4",
+  "source_channel_count": 108,
+  "output_channel_count": 108,
+  "output_sha256": "67d97f0f4c746b797c731ae2cad48a99c97ea56f8d96e494be5a5198fc093d14",
+  "order_blocks": {
+    "ningbo": 4,
+    "cctv_non4k": 18,
+    "satellite_without_4k": 19,
+    "uhd_4k": 16,
+    "rest": 51
+  },
+  "first_12_names": [
+    "宁波新闻综合",
+    "宁波经济生活",
+    "宁波都市文体",
+    "宁波影视剧",
+    "CCTV1",
+    "CCTV2",
+    "CCTV3",
+    "CCTV4",
+    "CCTV5",
+    "CCTV5+",
+    "CCTV6",
+    "CCTV7"
+  ],
+  "last_8_names": [
+    "CGTN西语",
+    "CGTN阿语",
+    "浙江城市之声",
+    "浙江经济之声",
+    "浙江旅游之声",
+    "浙江新闻广播",
+    "浙江音乐调频",
+    "浙江音乐调频"
+  ],
+  "excluded": [
+    {
+      "name": "法治天地",
+      "reason": "exclude_names"
+    }
+  ],
+  "extra_added": [
+    "杭州导视"
+  ],
+  "duplicates_dropped": 0,
+  "dropped_host_or_scheme": 0,
+  "dropped_invalid": 0,
+  "note": "Structure/filter/sort only. Playability is verified from home Zhejiang Unicom broadband and fed back via config exclude/extra rules."
+}

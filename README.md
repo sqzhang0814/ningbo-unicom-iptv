@@ -1,0 +1,64 @@
+# 宁波联通 IPTV 单播列表（GitHub 云端同步）
+
+本仓库从公开社区上游同步**浙江联通 / 宁波联通可用的 ZTE 单播 HLS 直播源**，做过滤、去重、排序，并发布一份固定路径的 m3u8。
+
+- 成品：`out/ningbo_unicom.m3u8`（Actions 每 30 分钟同步；**只有 m3u8 内容变化时才提交**，`out/status.json` 随同提交，避免时间戳造成空提交）
+- 状态：`out/status.json`
+- 上游：`sumingyd/Telecom-Shandong-IPTV-List` 的 `other/浙江联通单播.m3u`（全部 `124.90.44.40:6060`，无 AuthInfo/会话参数）
+- 补充频道：杭州导视（ID `...0787`，配置在 `config/config.json` 的 `extra_channels`）
+- 当前排除：法治天地（ID `...02816`，2026-12-29 家宽全量测活时 404）
+
+## 架构（云端仓库 + 本地 NAS）
+
+```
+sumingyd 上游 (GitHub raw)
+        │ 每 30 分钟（GitHub Actions schedule）+ 手动 workflow_dispatch
+        ▼
+GitHub Actions（本仓库，ubuntu-latest）
+  1. python scripts/sync.py 拉取上游
+  2. 只允许 host 124.90.44.40:6060（过滤 IPv6 移动 OTT、101.71 旧链、其他运营商）
+  3. 去 AuthInfo/version/BreakPoint，只留 virtualDomain；按频道 ID 去重
+  4. 应用 config：exclude_ids/exclude_names 剔除；extra_channels 补充
+  5. 按既定顺序排序，写 out/ningbo_unicom.m3u8 + out/status.json
+  6. 有变化则 git commit + push
+        ▼
+GitHub raw 固定地址（供 NAS 拉取）：
+https://raw.githubusercontent.com/sqzhang0814/ningbo-unicom-iptv/main/out/ningbo_unicom.m3u8
+        ▼
+（后续，本地 NAS 尚未配置）
+NAS 定时拉取 raw → 原子替换本地 m3u8 → 提供固定内网 URL
+        ▼
+TiviMate / Televe 订阅 NAS 的内网 URL
+```
+
+**重要限制**：GitHub 托管 runner 不在浙江联通网络内，不能可靠地对 `124.90.44.40` 做播放测活（很可能 403/超时）；所以 Actions 只做结构同步/过滤/排序/发布。真正的测活由家宽（未来 NAS）完成，看似失效/新增的频道通过本仓库 `config/config.json` 的 `exclude_ids`、`exclude_names`、`extra_channels` 反馈配置。
+
+## 排序规则（`scripts/sync.py`）
+
+1. **宁波四台**（固定顺序）：宁波新闻综合 → 宁波经济生活 → 宁波都市文体 → 宁波影视剧
+2. **CCTV 非 4K**：CCTV1、CCTV2、…、CCTV5、CCTV5+、CCTV6、…、CCTV17（按数字顺序）
+3. **没有 4K 版本的卫视**（不重复的放前面）
+4. **全部 4K 频道**：16 个（CCTV4K、CCTV16-4K + 14 个卫视 4K：北京/东方/广东/深圳/江苏/山东/浙江/湖南/四川/重庆/天津/辽宁/江西/贵州）
+5. **其余**：已有 4K 版本的卫视的普通版（按“有 4K 的卫视台放到后面”）、浙江省级、浙江地方（含杭州导视）、CETV1/4、数字频道（体育赛事 1–4、卡酷少儿、纪实科教、金鹰卡通）、国际频道（CGTN×5）、广播频道（6 条纯音频）
+
+## 配置（`config/config.json`）
+
+- `source_url`：主上游 raw URL（含中文路径百分号编码）
+- `allowed_netlocs`：`["124.90.44.40:6060"]`
+- `allowed_query_keys`：`["virtualDomain"]`（其他参数一律去掉）
+- `exclude_ids` / `exclude_names`：家宽实测失效或不想收录的频道（当前：法治天地）
+- `extra_channels`：上游没有但家宽实测可用的频道（当前：杭州导视）
+- `ningbo_order`：前四个固定频道名
+- `min_channels` / `max_channels`：安全阈值（上游抓取异常时脚本失败，不覆盖已有成品；默认 `out` 不会变）
+
+## 手动操作
+
+- 在 GitHub 仓库 Actions 页面选择 **Sync Ningbo Unicom IPTV playlist** → **Run workflow**
+- 本地预览：`python scripts/sync.py`（需 Python 3.9+，仅标准库）
+- 修改排序/增删频道：改 `config/config.json` 后 push，Actions 会自动重跑并提交 `out/`
+- 订阅地址（NAS 以后拉取）：`https://raw.githubusercontent.com/sqzhang0814/ningbo-unicom-iptv/main/out/ningbo_unicom.m3u8`
+
+## 说明
+
+- 仅直播 HLS，不含回看/点播/EPG（列表头保留上游的 `x-tvg-url`，台标为 gh-proxy 的 sumingyd 图标）。
+- 所有源来自公开社区，非官方；频道可用性依赖浙江联通来源 IP；请仅用于个人测试。

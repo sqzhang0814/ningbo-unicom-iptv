@@ -1,0 +1,51 @@
+name: Sync Ningbo Unicom IPTV playlist
+
+on:
+  schedule:
+    # GitHub Actions cron is UTC. Every 30 minutes, offset to :17/:47 to avoid top-of-hour congestion.
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "config/**"
+      - "scripts/**"
+      - ".github/workflows/sync.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-ningbo-unicom-iptv
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync / filter / sort playlist
+        run: python scripts/sync.py
+
+      - name: Show status
+        run: cat out/status.json
+
+      - name: Commit updated playlist only if playlist changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- out/ningbo_unicom.m3u8; then
+            echo "Playlist unchanged; skip commit (status.json timestamp not committed)"
+          else
+            git add out/ningbo_unicom.m3u8 out/status.json
+            git commit -m "chore: sync playlist $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi

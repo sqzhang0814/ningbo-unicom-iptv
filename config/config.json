@@ -1,0 +1,32 @@
+{
+  "source_name": "sumingyd/Telecom-Shandong-IPTV-List :: other/浙江联通单播.m3u",
+  "source_url": "https://raw.githubusercontent.com/sumingyd/Telecom-Shandong-IPTV-List/main/other/%E6%B5%99%E6%B1%9F%E8%81%94%E9%80%9A%E5%8D%95%E6%92%AD.m3u",
+  "allowed_netlocs": [
+    "124.90.44.40:6060"
+  ],
+  "allowed_query_keys": [
+    "virtualDomain"
+  ],
+  "exclude_ids": [
+    "01000010000000060000000000002816"
+  ],
+  "exclude_names": [
+    "法治天地"
+  ],
+  "extra_channels": [
+    {
+      "name": "杭州导视",
+      "tvg_name": "杭州导视",
+      "group": "浙江地方",
+      "url": "http://124.90.44.40:6060/010/2/00000001000000060000000000000787?virtualDomain=010.live_hls.zte.com"
+    }
+  ],
+  "ningbo_order": [
+    "宁波新闻综合",
+    "宁波经济生活",
+    "宁波都市文体",
+    "宁波影视剧"
+  ],
+  "min_channels": 80,
+  "max_channels": 200
+}
