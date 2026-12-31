@@ -36,18 +36,18 @@ TiviMate / Televe 订阅 NAS 的内网 URL
 
 **重要限制**：GitHub 托管 runner 不在浙江联通网络内，不能可靠地对 `124.90.44.40` 做播放测活（很可能 403/超时）；所以 Actions 只做结构同步/过滤/排序/发布。真正的测活由家宽（未来 NAS）完成，看似失效/新增的频道通过本仓库 `config/config.json` 的 `exclude_ids`、`exclude_names`、`extra_channels` 反馈配置。
 
-## 附加试用列表：港台 / 日本 / 东南亚公网源
+## 附加试用列表：港台中文台（普通话/粤语）
 
 - 文件：`out/asia_public.m3u8`（与宁波联通 98 条主列表互相独立，不影响主列表）
 - raw 地址：`https://raw.githubusercontent.com/sqzhang0814/ningbo-unicom-iptv/main/out/asia_public.m3u8`
-- 2026-12-31 快照：26 条 —— 香港 3、台湾 7、日本 10、东南亚 6；每条都在家宽侧（经路由代理）做过「主清单 → variant → 首分片」验证（接受 TS 0x47 / fMP4 styp）。
-- 来源：`akang943578/regional-iptv`、`zhukangfeng/iptv`、`iptv-org`（hk/tw/jp/sg/my + languages/zho + vn）。
+- 2026-12-31 更新：**13 条纯中文频道**（香港 2、台湾 11）；每条在家宽侧（经路由代理）做过「主清单 → variant → 首分片」验证（TS 0x47 / fMP4 styp）。
 - 频道：
-  - 香港：RTHK 港台电视31、明珠台 Pearl、Pet Club TV
-  - 台湾：TVBS-Asia、人間衛視、原住民族電視台、CGNTV 中文、新唐人亞太台、無上師電視台 Supreme Master TV、WXTV
-  - 日本：NHK WORLD JAPAN、NHK 综合台、日テレNEWS、MBS ニュース、Weathernews LiVE、CGNTV Japan、QVC (Japan)、Shop Channel、YTS 山形电视台、TV-U 山形电视台
-  - 东南亚：TVB Vietnam、CNA (Singapore)、CNA Originals、AXN Asia、KCM、DAAI TV (Indonesia)
-- 未通过/未纳入：澳门 TDM（TLS/回源失败）、新加坡 Channel 8/U（TLS 失败）、RTHK 32–35 / HOY / TVB News / ViuTV / 民视（403/超时/非 24×7 等）、FNN（分片 403）、Dali TV（分片 404）、MTV Taiwan（分片是 PNG 占位图）。
+  - 香港：RTHK 港台电视31、ViuTV
+  - 台湾：TVBS-Asia、民视新闻、东森美洲、东森超视、中天综合、三立新闻、人間衛視、原住民族電視台、CGNTV 中文、新唐人亞太台、WXTV
+- 上一版 26 条里的日文台（NHK 系列、日テレNEWS、MBS、Weathernews、CGNTV Japan、QVC、Shop Channel、山形台等）、英文台（Pearl、Pet Club TV、CNA、CNA Originals、AXN Asia、KCM、Supreme Master TV、DAAI TV）以及越南语配音的 TVB Vietnam 已全部移除——按用户要求只保留普通话/粤语中文台。
+- 凤凰中文/资讯：官方 `playtv-live.ifeng.com` 主列表可达但 `_tv1/_tv2` 视频变体均 404，只剩 `_audio.m3u8` 纯音频；其他公开 relay（162.19.247.76、ottcn、113.117.74.x、qspyx、laosat 等）全部超时/空响应/域名失效，因此暂未纳入（没有可用的视频源）。
+- 未纳入的其他中文源：TVB News/凤凰香港/ViuTV旧链等 `cdn6.cc.cd` 分片 TLS/回源失败；TDM 澳门 TLS 失败；新加坡 Channel 8/U TLS 失败；日本没有可用的公开中文频道（CCTV 大富为日本付费频道）；FNN/Dali/MTV 等验证不通过。
+- 来源：`regional-iptv`、`zhukangfeng/iptv`、`iptv-org`（hk/tw + zho + vn）、`hujingguang/ChinaIPTV`、`zilong7728/Collect-IPTV` 等公开列表；经 2026-12-31 重测筛选。
 - 这是**试用快照，不参与每 30 分钟的 Actions 自动同步**；公网源失效/地区限制较频繁，仅用于试看。
 
 ## 排序规则（`scripts/sync.py`）
